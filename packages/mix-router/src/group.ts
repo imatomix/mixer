@@ -4,9 +4,7 @@ import { createRoute, dispatch, isRoute, type Route } from './route.js'
 
 /** What a group takes: routes and components, or arrays of them, such as the routes exported from one file */
 export type GroupItem<S extends State = State, E = unknown> =
-  | Route<S, E>
-  | Component<S, E>
-  | readonly (Route<S, E> | Component<S, E>)[]
+  Route<S, E> | Component<S, E> | readonly (Route<S, E> | Component<S, E>)[]
 
 /**
  * Puts routes and components under a prefix, like a router mounted at a path elsewhere:

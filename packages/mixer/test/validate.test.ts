@@ -9,8 +9,7 @@ import {
 import { call } from './helpers.js'
 
 type Result<O> =
-  | StandardSchemaV1.Result<O>
-  | Promise<StandardSchemaV1.Result<O>>
+  StandardSchemaV1.Result<O> | Promise<StandardSchemaV1.Result<O>>
 
 /** A schema built by hand, the way schema libraries implement Standard Schema */
 function schema<O>(validate: (value: unknown) => Result<O>) {
