@@ -60,11 +60,20 @@ export async function verifyOnWorkers({ root, consumer, run }) {
   }
 
   const mf = new Miniflare({
-    modules: true,
-    script,
-    compatibilityDate: COMPATIBILITY_DATE,
-    compatibilityFlags: COMPATIBILITY_FLAGS,
-    bindings: { GREETING: 'hi' },
+    workers: [
+      {
+        config: {
+          name: 'mixer-smoke',
+          compatibilityDate: COMPATIBILITY_DATE,
+          compatibilityFlags: COMPATIBILITY_FLAGS,
+          manifest: {
+            mainModule: 'worker.js',
+            modules: { 'worker.js': { type: 'esm', contents: script } },
+          },
+          env: { GREETING: { type: 'text', value: 'hi' } },
+        },
+      },
+    ],
   })
   try {
     await smoke((path, init) =>
