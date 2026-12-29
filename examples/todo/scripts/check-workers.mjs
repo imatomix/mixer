@@ -18,10 +18,19 @@ const script = bundle.outputFiles[0].text
 if (/\bnode:/.test(script)) throw new Error('The Worker bundle uses Node.js')
 
 const mf = new Miniflare({
-  modules: true,
-  script,
-  compatibilityDate: '2026-07-30',
-  compatibilityFlags: ['no_nodejs_compat', 'no_nodejs_compat_v2'],
+  workers: [
+    {
+      config: {
+        name: 'todo',
+        compatibilityDate: '2026-07-30',
+        compatibilityFlags: ['no_nodejs_compat', 'no_nodejs_compat_v2'],
+        manifest: {
+          mainModule: 'worker.js',
+          modules: { 'worker.js': { type: 'esm', contents: script } },
+        },
+      },
+    },
+  ],
 })
 try {
   await flow((path, init) => mf.dispatchFetch(`http://localhost${path}`, init))
