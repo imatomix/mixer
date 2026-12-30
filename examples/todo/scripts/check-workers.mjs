@@ -22,7 +22,7 @@ const mf = new Miniflare({
     {
       config: {
         name: 'todo',
-        compatibilityDate: '2026-07-30',
+        compatibilityDate: '2026-11-17',
         compatibilityFlags: ['no_nodejs_compat', 'no_nodejs_compat_v2'],
         manifest: {
           mainModule: 'worker.js',

@@ -6,8 +6,9 @@ import { join } from 'node:path'
 import { build } from 'esbuild'
 import { Miniflare } from 'miniflare'
 
-// The newest date the workerd bundled with miniflare supports. Update it deliberately, together with the READMEs
-export const COMPATIBILITY_DATE = '2026-07-30'
+// The date from which ctx.request.signal reports a client that left, which is what docs/how-to/runtimes.md tells
+// Workers apps to use. Update it deliberately, together with that page and its Japanese translation
+export const COMPATIBILITY_DATE = '2026-11-17'
 const COMPATIBILITY_FLAGS = ['no_nodejs_compat', 'no_nodejs_compat_v2']
 
 const BODY_LIMIT = 3 * 1024 * 1024
